@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <title>Robot Arena</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./arena-effects.css">
+  <script type="module" src="./js/main.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span> Robot<span class="brand-accent">Arena</span></span>
+      <div class="audio-controls" role="group" aria-label="Game audio">
+        <button class="audio-toggle" id="music-toggle" type="button" aria-pressed="false" disabled><span>Music</span><span class="audio-state" aria-hidden="true">Off</span></button>
+        <button class="audio-toggle" id="sfx-toggle" type="button" aria-pressed="false" disabled><span>SFX</span><span class="audio-state" aria-hidden="true">Off</span></button>
+      </div>
+      <span class="screen-label" id="screen-label">Hangar</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <noscript><p class="panel notice">Enable JavaScript to play Robot Arena.</p></noscript>
+
+    <section id="hangar" aria-labelledby="hangar-title">
+      <div class="hangar-hero">
+        <div class="hero-copy">
+          <h1 id="hangar-title" tabindex="-1">Configure<br> your <span>fighter</span></h1>
+          <p>Choose a robot, weapon, and armour for a one-on-one fight against a random opponent.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="target-ring"></div>
+          <img id="hero-robot" src="./assets/robots/assault.svg" width="360" height="390" alt="">
+        </div>
+      </div>
+      <form id="loadout" class="hangar-layout" autocomplete="off">
+        <div class="loadout-groups">
+          <fieldset>
+            <legend>Choose your robot</legend>
+            <div class="choices robot-choices" id="robot-choices"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Weapon</legend>
+            <div class="choices" id="weapon-choices"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Armour</legend>
+            <div class="choices" id="armour-choices"></div>
+          </fieldset>
+        </div>
+        <section class="panel loadout-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Your loadout</h2>
+          <dl class="summary-list">
+            <div><dt>Robot</dt><dd id="selected-robot">Choose a robot</dd></div>
+            <div><dt>Weapon</dt><dd id="selected-weapon">Choose a weapon</dd></div>
+            <div><dt>Armour</dt><dd id="selected-armour">Choose armour</dd></div>
+          </dl>
+          <button class="primary-button" id="deploy" type="submit" disabled>Enter arena <span aria-hidden="true">→</span></button>
+          <p class="button-hint" id="deploy-hint">Select all three to enter.</p>
+        </section>
+      </form>
+    </section>
+
+    <section id="arena" aria-labelledby="arena-title" hidden>
+      <div class="screen-heading arena-heading">
+        <h1 id="arena-title" tabindex="-1">The Foundry</h1>
+        <p id="turn-status" class="turn-status" role="status"></p>
+      </div>
+      <div class="arena-stage" role="group" aria-label="Fighters">
+        <div id="player-fighter"></div>
+        <span class="versus" aria-hidden="true">VS</span>
+        <div id="enemy-fighter"></div>
+        <div id="arena-effects" class="arena-effects" aria-hidden="true"></div>
+        <p id="battle-feedback" class="battle-feedback" aria-hidden="true" hidden></p>
+      </div>
+      <div class="arena-controls">
+        <section class="panel attack-panel" aria-labelledby="attack-title">
+          <h2 id="attack-title">Attack controls</h2>
+          <div class="attack-grid" id="attack-options"></div>
+          <p class="button-hint">Attack type changes accuracy. The weapon sets damage.</p>
+        </section>
+        <section class="panel log-panel" aria-labelledby="log-title">
+          <h2 id="log-title">Combat log</h2>
+          <div id="combat-log" class="combat-log" role="log" aria-labelledby="log-title" tabindex="0">
+            <ol id="combat-entries"></ol>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <div class="result-panel">
+        <div class="result-hero">
+          <div class="result-heading">
+            <h1 id="results-title" tabindex="-1"></h1>
+            <p id="finishing-blow"></p>
+          </div>
+          <div class="result-visual" aria-hidden="true">
+            <div class="target-ring"></div>
+            <img id="result-robot" width="360" height="390" alt="">
+          </div>
+        </div>
+        <div class="result-summary">
+          <h2>Match statistics</h2>
+          <div class="result-score">
+            <section class="result-fighter" aria-labelledby="result-player-name">
+              <h3 id="result-player-name"></h3>
+              <dl>
+                <div><dt>Final health</dt><dd id="result-player-hp"></dd></div>
+                <div><dt>Damage dealt</dt><dd id="result-player-damage"></dd></div>
+                <div><dt>Hits / attacks</dt><dd id="result-player-hits"></dd></div>
+              </dl>
+            </section>
+            <section class="result-fighter" aria-labelledby="result-enemy-name">
+              <h3 id="result-enemy-name"></h3>
+              <dl>
+                <div><dt>Final health</dt><dd id="result-enemy-hp"></dd></div>
+                <div><dt>Damage dealt</dt><dd id="result-enemy-damage"></dd></div>
+                <div><dt>Hits / attacks</dt><dd id="result-enemy-hits"></dd></div>
+              </dl>
+            </section>
+          </div>
+          <button class="primary-button" id="play-again" type="button">Play again <span aria-hidden="true">↻</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="choice-template">
+    <label class="choice">
+      <input type="radio" required>
+      <span class="choice-body">
+        <span class="choice-art" aria-hidden="true"></span>
+        <span class="radio-indicator" aria-hidden="true"></span>
+        <span class="choice-details">
+          <span class="choice-name"></span>
+          <span class="choice-role" hidden></span>
+          <span class="choice-stats"></span>
+        </span>
+      </span>
+    </label>
+  </template>
+
+  <template id="fighter-template">
+    <article class="fighter">
+      <div class="fighter-hud">
+        <p class="fighter-side"></p>
+        <h2 class="fighter-name"></h2>
+        <div class="health-readout"><span>Health</span><strong class="health-number"></strong></div>
+        <meter class="health-meter" min="0"></meter>
+      </div>
+      <div class="fighter-visual" aria-hidden="true">
+        <img class="fighter-art" width="360" height="390" alt="">
+      </div>
+      <dl class="fighter-stats">
+        <div><dt>Strength</dt><dd data-stat="strength"></dd></div>
+        <div><dt>Dexterity</dt><dd data-stat="dexterity"></dd></div>
+        <div><dt>Weapon</dt><dd data-stat="weapon"></dd></div>
+        <div><dt>Armour</dt><dd data-stat="armour"></dd></div>
+      </dl>
+    </article>
+  </template>
+</body>
+</html>

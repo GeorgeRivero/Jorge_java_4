@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" fill="none">
+  <defs>
+    <linearGradient id="armor" x1="99" y1="71" x2="307" y2="217" gradientUnits="userSpaceOnUse"><stop stop-color="#fae2ac"/><stop offset=".22" stop-color="#b79a6a"/><stop offset=".58" stop-color="#776145"/><stop offset="1" stop-color="#372e2b"/></linearGradient>
+    <linearGradient id="dark" x1="79" y1="113" x2="261" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#72818b"/><stop offset=".42" stop-color="#37464d"/><stop offset="1" stop-color="#181b22"/></linearGradient>
+    <linearGradient id="metal" x1="102" y1="130" x2="254" y2="276" gradientUnits="userSpaceOnUse"><stop stop-color="#bdc1b3"/><stop offset=".26" stop-color="#80887d"/><stop offset=".74" stop-color="#494a40"/><stop offset="1" stop-color="#292724"/></linearGradient>
+    <linearGradient id="edge" x1="39" y1="83" x2="130" y2="237" gradientUnits="userSpaceOnUse"><stop stop-color="#e0b378"/><stop offset=".5" stop-color="#967246"/><stop offset="1" stop-color="#4d382d"/></linearGradient>
+    <filter id="glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <g stroke="#1b1c23" stroke-width="3.2" stroke-linejoin="round">
+    <!-- Far leg and far-side gauntlet. -->
+    <path fill="url(#dark)" d="m197 218 55-12 27 28-4 33 11 35v31l22 12 5 17-16 10-59-1-16-17-10-45 1-21-17-26Z"/>
+    <path fill="url(#armor)" d="m227 231 29-11 17 16-2 28-18 21-20-7-12-22Z"/>
+    <path fill="url(#metal)" d="m240 286 21-13 17 9 5 29-5 17-33 4-10-14Z"/>
+    <path fill="url(#armor)" d="M242 321h34l11 15 15 7 7 14-13 5-47-2-13-12Z"/>
+    <path fill="url(#dark)" d="m275 105 26-16 25 14 5 37-17 33 9 31 16 19-4 25-18 14-22-11-7-37 5-25-14-36Z"/>
+    <path fill="url(#armor)" d="m276 98 26-20 25 12 12 21-5 24-21 10-23-13Z"/>
+    <path fill="url(#armor)" d="m298 175 19-5 13 12-1 23 8 19-7 18-20 6-16-20-2-33Z"/>
+    <path fill="#494d43" d="m307 226 22-5 11 9 1 17-12 15-21-1-7-14Z"/>
+    <!-- Near leg and chassis. -->
+    <path fill="url(#dark)" d="m107 212 49-18 54 22 12 33-23 34-5 55 19 16-1 18-27 10-69-3-21-15 3-27 9-21-4-36-12-34Z"/>
+    <path fill="url(#armor)" d="m105 227 52-23 49 22 8 21-18 22-46 3-35-14Z"/>
+    <path fill="url(#metal)" d="m104 267 34-13 50 11 11 16-12 20-58 9-26-15Z"/>
+    <path fill="url(#armor)" d="m107 297 28-18 47 8 10 18-3 31-20 16-61-10-9-19Z"/>
+    <path fill="url(#metal)" d="m113 304 27-13 37 7 7 11-12 16-47 2-12-11Z"/>
+    <path fill="url(#armor)" d="m107 332 25 1 13 8 38-2 24 13 6 14-20 10-67-1-25-10Z"/>
+    <path fill="#303638" d="m103 361 28 6 59 1 21-10v14l-24 11-64-2-23-11Z"/>
+    <path fill="url(#dark)" d="m127 182 63-14 80 19 3 30-22 25-41 4-44-10-27-22Z"/>
+    <path fill="url(#metal)" d="m147 191 41 1 35 9 27-6 9 13-19 20-36 5-42-14Z"/>
+    <!-- Heavy riveted breastplate and skirt. -->
+    <path fill="url(#dark)" d="m79 86 42-30 58-12 54 3 54 19 19 36-11 50-36 39-55 26-59-12-47-22-27-45Z"/>
+    <path fill="url(#armor)" d="m102 72 50-17 36 3 23 33-6 48-31 26-53-15-24-22-10-29Z"/>
+    <path fill="url(#armor)" d="m204 58 54-9 32 20 14 30-16 37-37 14-42-17-9-41Z"/>
+    <path fill="url(#metal)" d="m95 124 29 13 47 16 30-13 19-6 32 14 31-10 13 7-30 38-64 25-54-14-34-17Z"/>
+    <path fill="#252927" d="m159 159 39-8 15-10 27 8 19 13-23 23-37 10-35-16Z"/>
+    <path fill="url(#armor)" d="m172 165 40-13 27 9-15 17-24 8-26-11Z"/>
+    <path fill="#f0b45f" d="m187 165 24-9 15 4-9 9-18 5Z" stroke="none"/>
+    <!-- Near-side shoulder, elbow piston and knuckle plating. -->
+    <path fill="url(#dark)" d="m48 106 40-18 39 28-5 40-13 25 8 19-4 39-24 31-38-10-19-42 3-44-7-35Z"/>
+    <path fill="url(#edge)" d="m32 82 48-21 35 7 23 24 1 27-19 22-41 7-38-14-16-23Z"/>
+    <path fill="url(#armor)" d="m36 83 44-17 32 6 17 17-8 18-40 13-43-14Z"/>
+    <path fill="#514536" d="m28 111 42 16 42-10 23-9-2 16-20 17-35 8-42-17Z"/>
+    <path fill="url(#metal)" d="m45 155 25-12 37 7 8 17-14 24-41 3-20-19Z"/>
+    <path fill="url(#edge)" d="m37 190 33-15 34 6 17 19-6 33-22 15-47-9-16-25Z"/>
+    <path fill="url(#armor)" d="m41 193 27-10 31 4 11 14-8 14-32 7-29-12Z"/>
+    <path fill="url(#metal)" d="m47 231 25 6 20-3 18 12-6 25-26 10-30-9-11-22Z"/>
+    <path fill="#404139" d="m45 253 22 7 34-11 3 17-25 13-28-9Z"/>
+    <!-- Recessed turret-like head. -->
+    <path fill="url(#dark)" d="m155 58 8-23 23-17 40-1 27 16 10 19-13 37-30 18-47-16Z"/>
+    <path fill="url(#armor)" d="m162 36 26-18 35 2 28 15 4 15-26 1-30-10-33 12Z"/>
+    <path fill="#252a2b" d="m169 51 29-11 31 9 26-2 5 13-14 10-23 2-26-10-22 6Z"/>
+    <path fill="#ffb15d" stroke="none" d="m175 53 23-8 29 8 24-2 5 6-6 5-23 4-28-9-21 6Z"/>
+    <path fill="#ffd683" stroke="none" filter="url(#glow)" d="m175 53 23-8 29 8 24-2 5 6-6 5-23 4-28-9-21 6Z"/>
+    <path fill="#8d7757" d="m177 67 22-8 26 11 26-4-9 19-22 13-27-7Z"/>
+    <path fill="#4f4e45" d="m149 44 18-2 8 18-2 26-18-4-11-18Z"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#f2d7a1" opacity=".55" stroke-width="1.7"><path d="m35 84 44-16 32 6m-71 122 28-12 31 6m20 121 20-12 33 4m-55 39 15 1 10 8 37-4m-73-118 48-20 30 13m79-159 23 9 13 20m-149-33 19-3 21 3m47 180 25-11m-8 43 10-8m12 77 18 9"/></g>
+    <g stroke="#292c2a" stroke-width="3.5"><path d="m139 94 17 5m-24 2 20 6m-28 1 22 7m108-27 14-6m-12 14 18-8m-17 17 20-9m-36 70 25-16m-73-69 15 6m1-6 11 4m-96 238 22-4m-14 10 26-4m-99-95 11 3m-10 4 12 3m173 66 11-6"/></g>
+    <g stroke="#ffb762" stroke-width="3"><path d="m46 103 14 5m5 1 8 4m45 50 18 10m-89 31 12 5m113 104 9-9m72-149 13-8m-60-69 22 1"/></g>
+    <g fill="#323332" stroke="#c1ac82" stroke-width="1"><circle cx="47" cy="88" r="3.5"/><circle cx="105" cy="81" r="3.5"/><circle cx="47" cy="203" r="3.3"/><circle cx="98" cy="205" r="3.3"/><circle cx="115" cy="118" r="3.1"/><circle cx="282" cy="114" r="3.2"/><circle cx="124" cy="240" r="3.5"/><circle cx="177" cy="237" r="3.5"/><circle cx="121" cy="321" r="3.5"/><circle cx="169" cy="315" r="3.5"/><circle cx="270" cy="308" r="3.1"/></g>
+  </g>
+</svg>

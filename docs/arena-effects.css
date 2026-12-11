@@ -1,0 +1,96 @@
+.arena-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.battle-feedback { z-index: 3; }
+.effect-flight, .effect-contact { position: absolute; }
+.effect-flight { transform: rotate(var(--angle)); }
+.effect-mover { position: absolute; }
+.effect-graphic { position: absolute; display: block; height: auto; overflow: visible; fill: none; }
+
+.effect-flight[data-weapon='plasma'] .effect-mover { animation: plasma-travel 350ms linear both; }
+.effect-plasma {
+  width: clamp(4.6rem, 19vw, 11.5rem);
+  transform: translate(-94%, -50%);
+  filter: drop-shadow(0 0 6px #44dbff) drop-shadow(0 0 13px #2e72ff);
+}
+
+.effect-flight[data-weapon='laser'] .effect-mover { animation: blade-swipe 245ms cubic-bezier(.35, .08, .62, .95) both; }
+.effect-laser {
+  width: clamp(4.9rem, 17vw, 10rem);
+  transform: translate(-84%, -67%);
+  filter: drop-shadow(0 0 5px #8cefff) drop-shadow(0 0 12px #589dff);
+}
+
+.effect-flight[data-weapon='pulse'] .effect-mover { animation: hammer-swing 445ms cubic-bezier(.46, .06, .65, .86) both; }
+.effect-pulse {
+  width: clamp(4.6rem, 16vw, 9.6rem);
+  transform: translate(-82%, -48%);
+  filter: drop-shadow(0 0 5px #ffc47899) drop-shadow(0 0 13px #ff853c99);
+}
+
+.effect-flight[data-outcome='miss'] .effect-graphic { animation: fade-past-target 180ms ease-out both; animation-delay: 120ms; }
+.effect-flight[data-weapon='laser'][data-outcome='miss'] .effect-graphic { animation-delay: 65ms; }
+.effect-flight[data-weapon='pulse'][data-outcome='miss'] .effect-graphic { animation-delay: 265ms; }
+
+.effect-contact { color: #85edff; }
+.effect-contact[data-weapon='pulse'] { color: #ffba67; }
+.effect-flash {
+  width: clamp(4.2rem, 13vw, 9rem);
+  filter: drop-shadow(0 0 9px currentColor);
+  animation: contact-flash 290ms ease-out both;
+}
+.effect-contact[data-weapon='pulse'] .effect-flash { width: clamp(4.9rem, 15vw, 10rem); animation-duration: 330ms; }
+.effect-shockwave {
+  width: clamp(7rem, 23vw, 14rem);
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: pulse-wave 470ms cubic-bezier(.08, .51, .32, 1) both;
+}
+
+.fighter-art[data-hit-by] { --recoil: -7px; --flash-tone: #77d7ff; animation: robot-recoil 255ms ease-out both; }
+.fighter[data-side='enemy'] .fighter-art[data-hit-by] { --recoil: 7px; }
+.fighter-art[data-hit-by='pulse'] { --recoil: -12px; --flash-tone: #ffc072; animation-duration: 340ms; }
+.fighter[data-side='enemy'] .fighter-art[data-hit-by='pulse'] { --recoil: 12px; }
+
+@keyframes plasma-travel {
+  0% { transform: translateX(0) scale(.72); }
+  22% { transform: translateX(calc(var(--reach) * .22)) scale(1); }
+  100% { transform: translateX(var(--reach)) scale(1); }
+}
+
+@keyframes blade-swipe {
+  0% { transform: translateX(0) rotate(-26deg) scale(.43); opacity: .48; }
+  45% { transform: translateX(calc(var(--reach) * .52)) rotate(-9deg) scale(.95); opacity: 1; }
+  100% { transform: translateX(var(--reach)) rotate(10deg) scale(1.12); opacity: .85; }
+}
+
+@keyframes hammer-swing {
+  0% { transform: translateX(0) rotate(-30deg) scale(.63); opacity: .45; }
+  32% { transform: translateX(-12px) rotate(-50deg) scale(.94); opacity: 1; }
+  58% { transform: translateX(calc(var(--reach) * .45)) rotate(-22deg) scale(1.1); }
+  100% { transform: translateX(var(--reach)) rotate(13deg) scale(1.16); }
+}
+
+@keyframes fade-past-target { 0% { opacity: 1; } 100% { opacity: .1; } }
+
+@keyframes contact-flash {
+  0% { transform: translate(-50%, -50%) scale(.45); opacity: .9; }
+  23% { transform: translate(-50%, -50%) scale(.84); opacity: .72; }
+  100% { transform: translate(-50%, -50%) scale(1.14); opacity: 0; }
+}
+
+@keyframes pulse-wave {
+  0% { transform: translate(-50%, -50%) scale(.18); opacity: .75; }
+  32% { opacity: .7; }
+  100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+}
+
+@keyframes robot-recoil {
+  24% { translate: var(--recoil) -2px; filter: brightness(1.65) drop-shadow(0 0 9px var(--flash-tone)); }
+  67% { translate: calc(var(--recoil) * .38) 0; }
+  100% { translate: 0 0; }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="plasma-core" x2="1" y2="0">
+      <stop stop-color="#166bff" stop-opacity="0"/><stop offset=".56" stop-color="#2386ff"/><stop offset=".84" stop-color="#50edff"/><stop offset="1" stop-color="#edffff"/>
+    </linearGradient>
+    <linearGradient id="blade-edge" x2="1" y2="1">
+      <stop stop-color="#337fff" stop-opacity=".04"/><stop offset=".56" stop-color="#60c8ff"/><stop offset=".81" stop-color="#b3faff"/><stop offset="1" stop-color="#f4ffff"/>
+    </linearGradient>
+    <linearGradient id="hammer-metal" x2="1" y2="1">
+      <stop stop-color="#ffe8b1"/><stop offset=".39" stop-color="#d49549"/><stop offset="1" stop-color="#553624"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="plasma" viewBox="0 0 204 64">
+    <path d="M2 33Q65 28 134 13c22-5 45 0 59 12l4 7-5 8c-17 11-38 14-60 9C79 39 54 38 3 36Z" fill="#216aff" opacity=".42"/>
+    <path d="M35 33c39-2 80-14 114-15 24 0 40 5 47 14-6 9-21 14-45 13-35-1-81-9-116-9Z" fill="url(#plasma-core)"/>
+    <path d="M83 33c26-3 60-10 88-9 14 0 24 4 27 8-3 5-12 8-26 8-27 0-67-5-89-5Z" fill="#dbfcff"/>
+    <path d="m24 25 48-6m-21 27 37 5m19-38 23-6m-9 45 26 7M8 38l18 1" stroke="#4fcaff" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="177" cy="32" rx="17" ry="7" fill="#fff" opacity=".9"/>
+  </symbol>
+
+  <symbol id="laser" viewBox="0 0 184 144">
+    <path d="M15 5c21 21 50 35 75 51 36 22 64 48 81 80C136 112 97 95 69 72 44 52 26 32 15 5Z" fill="#408cf9" opacity=".43"/>
+    <path d="M23 7c31 27 62 45 88 65 27 21 41 38 60 64-34-25-64-42-93-65C55 52 39 33 23 7Z" fill="url(#blade-edge)"/>
+    <path d="M48 31c43 27 80 55 115 97" stroke="#e6ffff" stroke-linecap="round" stroke-width="3"/>
+    <path d="M16 34c21 25 36 37 60 52m34 9c14 13 23 24 30 39M54 10l20 20m69 48 21 24" stroke="#67c6ff" stroke-linecap="round" stroke-width="2" opacity=".85"/>
+    <path d="m51 57 4 2m45 32 8 8m46 23 4 6" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+  </symbol>
+
+  <symbol id="pulse" viewBox="0 0 176 144">
+    <path d="M3 37C50 10 111 33 165 95 102 58 53 40 3 37Z" fill="#ff9f45" opacity=".35"/>
+    <path d="M26 17c50-6 103 33 133 72M18 49c40-7 65 5 92 19" stroke="#ffc16d" stroke-width="3" stroke-linecap="round" opacity=".86"/>
+    <path d="m105 67 13 9-43 53-18-1-2-9Z" fill="#a98160" stroke="#261c23" stroke-width="4"/>
+    <path d="m72 53 27-24 37 5 31 33-10 26-32 18-38-13-17-21Z" fill="url(#hammer-metal)" stroke="#472a26" stroke-width="4"/>
+    <path d="m132 62 23-13 12 18-10 26-30 16-13-18Z" fill="#7f572e" stroke="#397286" stroke-width="2"/>
+    <path d="m109 38 26 4 11 9-23 14-31-9 8-11Z" fill="#ffe4ae" opacity=".8"/>
+    <path d="m131 91 9-18 19-12m-79 9 14 10 5 12m-33 17 9-8m71-30 10-6" stroke="#fff0b8" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="flash" viewBox="0 0 160 160">
+    <path d="m80 20 6 37 22-20-10 29 38-6-30 18 27 14-36-1 12 31-24-23-7 42-10-41-22 19 9-30-37-3 33-13-26-20 35 11-5-33 20 25Z" fill="currentColor" opacity=".76"/>
+    <path d="m80 47 5 22 18-8-10 17 23 8-23 4 6 17-15-12-8 24-4-23-15 9 7-17-23-7 24-4-4-20 14 13Z" fill="#fff"/>
+    <path d="m43 44-10-10m87 12 12-9m-8 76 13 13m-93-9-12 14M78 7l1 8m67 74 7 2m-73 54 1 8M14 83l-7 1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="shockwave" viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="86" stroke="currentColor" stroke-width="12" opacity=".22"/>
+    <circle cx="120" cy="120" r="86" stroke="currentColor" stroke-width="3.5"/>
+    <circle cx="120" cy="120" r="72" stroke="#ffe3ba" stroke-width="2" stroke-dasharray="13 7 4 7" opacity=".76"/>
+    <path d="M120 14v11m0 190v11M14 120h11m190 0h11M42 42l10 10m136 136 10 10m0-156-10 10M52 188l-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>
